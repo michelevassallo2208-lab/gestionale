@@ -251,53 +251,50 @@ if (isset($_GET['export'])) {
             <?php include '../templates/sidebar.php'; ?>
 
             <!-- Main Content -->
-            <main class="col-12 col-lg-10 ms-auto content">
-                <div class="container-fluid pt-4">
-                    <!-- Mostra i messaggi di successo o errore -->
-                    <?php
-                    if (isset($_SESSION['success'])) {
-                        echo "<div class='alert alert-success alert-dismissible fade show' role='alert'>" . htmlspecialchars($_SESSION['success']) . "
-                              <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button>
-                              </div>";
-                        unset($_SESSION['success']);
-                    }
+            <main class="content-shell">
+                <!-- Mostra i messaggi di successo o errore -->
+                <?php
+                if (isset($_SESSION['success'])) {
+                    echo "<div class='alert alert-success alert-dismissible fade show' role='alert'>" . htmlspecialchars($_SESSION['success']) . "
+                          <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button>
+                          </div>";
+                    unset($_SESSION['success']);
+                }
 
-                    if (isset($_SESSION['error'])) {
-                        echo "<div class='alert alert-danger alert-dismissible fade show' role='alert'>" . htmlspecialchars($_SESSION['error']) . "
-                              <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button>
-                              </div>";
-                        unset($_SESSION['error']);
-                    }
-                    ?>
+                if (isset($_SESSION['error'])) {
+                    echo "<div class='alert alert-danger alert-dismissible fade show' role='alert'>" . htmlspecialchars($_SESSION['error']) . "
+                          <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button>
+                          </div>";
+                    unset($_SESSION['error']);
+                }
+                ?>
 
-                    <!-- Logo e Barra di Ricerca Migliorata e Condizionata -->
-                    <?php if (!$subcategory_id && !$search_query): ?>
-                        <div class="mb-4 text-center">
-                            <!-- Logo -->
-                            <a href="#">
-                                <img src="../img/logo.png" alt="Logo" class="img-fluid mb-3" style="max-width: 200px;">
-                            </a>
-                            
-                            <!-- Barra di Ricerca -->
-                            <form id="searchForm" method="GET" action="dashboard.php" class="position-relative">
-                                <input type="hidden" name="subcategory_id" value="<?= htmlspecialchars($subcategory_id ?? '') ?>">
-                                <input type="text" id="searchInput" class="form-control form-control-lg ps-5" placeholder="Cerca prodotti per nome, descrizione o barcode" name="search" value="<?= htmlspecialchars($search_query ?? '') ?>">
-                                <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
-                                <?php if ($search_query): ?>
-                                    <button class="btn btn-outline-secondary position-absolute top-50 end-0 translate-middle-y me-3" type="button" id="clear-search">
-                                        <i class="fas fa-times"></i>
-                                    </button>
-                                <?php endif; ?>
-                            </form>
-                        </div>
-                    <?php endif; ?>
+                <!-- Logo e Barra di Ricerca Migliorata e Condizionata -->
+                <?php if (!$subcategory_id && !$search_query): ?>
+                    <div class="search-panel position-relative">
+                        <a href="#" class="d-inline-block mb-4">
+                            <img src="../img/logo.png" alt="Logo" class="img-fluid">
+                        </a>
+                        <form id="searchForm" method="GET" action="dashboard.php" class="position-relative mx-auto" style="max-width: 620px;">
+                            <input type="hidden" name="subcategory_id" value="<?= htmlspecialchars($subcategory_id ?? '') ?>">
+                            <span class="search-icon"><i class="fas fa-search"></i></span>
+                            <input type="text" id="searchInput" class="form-control" placeholder="Cerca prodotti per nome, descrizione o barcode" name="search" value="<?= htmlspecialchars($search_query ?? '') ?>">
+                            <?php if ($search_query): ?>
+                                <button class="btn clear-search" type="button" id="clear-search">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            <?php endif; ?>
+                        </form>
+                    </div>
+                <?php endif; ?>
 
-                    <!-- Include le main cards solo se una sottocategoria è selezionata -->
-                    <?php if ($subcategory_id): ?>
+                <?php if ($subcategory_id): ?>
+                    <div class="surface-panel mb-4">
                         <?php include '../templates/maincard.php'; ?>
-                    <?php endif; ?>
+                    </div>
+                <?php endif; ?>
 
-                    <!-- Tabella dei Prodotti -->
+                <div class="surface-panel">
                     <div id="searchResults">
                         <?php if (empty($products) && !$subcategory_id && !$search_query): ?>
                             <div class="alert alert-info">

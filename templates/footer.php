@@ -17,62 +17,12 @@ if (session_status() === PHP_SESSION_NONE) {
 // Determina la selezione corrente dell'azienda dalla sessione
 $selected_company_id = $_SESSION['selected_company_id'] ?? 'all';
 
-// Mappa l'ID dell'azienda a un colore di partenza per il gradient
-switch ($selected_company_id) {
-    case '2':
-        $startColor = '#dc3545'; // Rosso
-        break;
-    case '3':
-        $startColor = '#198754'; // Verde
-        break;
-    case '4':
-        $startColor = '#ffae00'; // Giallo-arancione
-        break;
-    default:
-        $startColor = '#0d6efd'; // Blu
-        break;
-}
-
-// Colore finale del gradient (sempre nero)
-$endColor = '#000000';
+$footerColor = getCompanyColorById($db, $selected_company_id);
 ?>
-<!-- Footer con gradient animato -->
-<style>
-  .footer {
-    background: linear-gradient(120deg, <?= $startColor ?>, <?= $endColor ?>);
-    background-size: 200% 200%;
-    animation: footerGradient 10s ease infinite;
-    padding: 0.3rem 0;
-    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.4);
-    color: #ffffff;
-  }
-  @keyframes footerGradient {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-  .footer .footer-links a {
-    color: rgba(255,255,255,0.8);
-    text-decoration: none;
-    margin: 0 .5rem;
-    transition: color .3s;
-  }
-  .footer .footer-links a:hover {
-    color: #ffffff;
-  }
-  .footer p {
-    margin: 0;
-  }
-  .footer .small {
-    opacity: 0.8;
-  }
-</style>
-
-<footer class="footer text-center">
+<footer class="app-footer text-center" style="--footer-accent: <?= htmlspecialchars($footerColor) ?>;">
   <div class="container">
-    <p class="mb-1">&copy; 2025 Gestionale Magazzino</p>
-    <div class="footer-links small">
-    </div>
+    <p class="mb-1">&copy; <strong>2025 Gestionale Magazzino</strong></p>
+    <div class="footer-links small"></div>
   </div>
 </footer>
 

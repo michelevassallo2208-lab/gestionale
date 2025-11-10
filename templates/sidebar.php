@@ -50,77 +50,8 @@ if ($activeSub) {
 }
 ?>
 
-<!-- Stili sidebar con gradient animato blu → nero -->
-<style>
-  .sidebar-clean {
-    position: fixed;
-    top: 0; left: 0;
-    height: 100vh;
-    width: 14%;
-    /* Gradient animato da blu scuro (#001f3f) a nero */
-    background: linear-gradient(45deg, #001f3f, #000000);
-    background-size: 200% 200%;
-    animation: gradientBG 15s ease infinite;
-    color: #ecf0f1;
-    padding-top: 4rem; /* spazio per header */
-    overflow-y: auto;
-  }
-  @keyframes gradientBG {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-  .sidebar-clean ul { margin: 0; padding: 0; list-style: none; }
-  .sidebar-clean .nav-item { width: 100%; }
-  .sidebar-clean .nav-link {
-    display: flex;
-    align-items: center;
-    padding: .75rem 1.25rem;
-    color: #ecf0f1;
-    text-decoration: none;
-    transition: background .2s, color .2s;
-  }
-  .sidebar-clean .nav-link:hover,
-  .sidebar-clean .nav-link.active {
-    background: rgba(255, 255, 255, 0.1);
-    color: #67d0ff;
-  }
-  .sidebar-clean .category-link {
-    font-size: 0.95rem;
-    font-weight: 550;
-    text-transform: uppercase;
-  }
-  .sidebar-clean .subcategory-list .subcategory-link {
-    padding: .65rem 1.5rem;
-    font-size: .9rem;
-    font-weight: 400;
-    color: #d1dbeb;
-  }
-  .sidebar-clean .subcategory-list .subcategory-link:hover,
-  .sidebar-clean .subcategory-list .subcategory-link.active {
-    background: rgba(255, 255, 255, 0.15);
-    color: #ffffff;
-  }
-  .sidebar-clean i {
-    margin-right: .75rem;
-    width: 1rem;
-    text-align: center;
-  }
-  /* Scrollbar custom */
-  .sidebar-clean {
-    scrollbar-width: thin;
-    scrollbar-color: #001f3f #000000;
-  }
-  .sidebar-clean::-webkit-scrollbar { width: 6px; }
-  .sidebar-clean::-webkit-scrollbar-track { background: #000000; }
-  .sidebar-clean::-webkit-scrollbar-thumb {
-    background-color: #001f3f;
-    border-radius: 3px;
-  }
-</style>
-
 <!-- Sidebar desktop -->
-<nav id="sidebarMenu" class="sidebar-clean d-none d-lg-block">
+<nav id="sidebarMenu" class="app-sidebar d-none d-lg-block">
   <ul>
     <?php foreach ($filteredCategories as $cat):
       $catId       = (int)$cat['id'];
@@ -131,7 +62,7 @@ if ($activeSub) {
     ?>
       <li class="nav-item">
         <?php if ($hasSubs): ?>
-          <a 
+          <a
             class="nav-link category-link <?= $activeClass ?>"
             data-bs-toggle="collapse"
             href="#cat-<?= $catId ?>"
@@ -146,7 +77,7 @@ if ($activeSub) {
                 $subActive = ($sub['id'] === $activeSub) ? 'active' : '';
               ?>
                 <li class="nav-item">
-                  <a 
+                  <a
                     class="nav-link subcategory-link <?= $subActive ?>"
                     href="../pages/dashboard.php?subcategory_id=<?= htmlspecialchars($sub['id']) ?>"
                   >
@@ -164,7 +95,7 @@ if ($activeSub) {
 </nav>
 
 <!-- Sidebar offcanvas (mobile) -->
-<nav id="offcanvasSidebar" class="offcanvas offcanvas-start sidebar-clean" tabindex="-1">
+<nav id="offcanvasSidebar" class="offcanvas offcanvas-start app-sidebar" tabindex="-1">
   <div class="offcanvas-header">
     <h5 class="text-white">Menu</h5>
     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
@@ -180,7 +111,7 @@ if ($activeSub) {
       ?>
         <li class="nav-item">
           <?php if ($hasSubs): ?>
-            <a 
+            <a
               class="nav-link category-link <?= $activeClass ?>"
               data-bs-toggle="collapse"
               href="#mobile-cat-<?= $catId ?>"

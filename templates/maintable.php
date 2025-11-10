@@ -31,22 +31,6 @@ $user = $stmt->fetch(PDO::FETCH_ASSOC);
 $user_role = $user['role'] ?? '';
 ?>
 
-<!-- Stili per spaziatura perfetta dei pulsanti -->
-<style>
-  .action-group {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-  .action-group .btn {
-    margin: 0;
-    padding: 0.35rem;
-    border-radius: 0.5rem;
-  }
-</style>
-
 <div class="table-container">
     <!-- Messaggi di successo o errore -->
     <?php if (isset($_GET['success']) && $_GET['success'] == 1): ?>
@@ -78,11 +62,11 @@ $user_role = $user['role'] ?? '';
     <?php endif; ?>
 
     <!-- Header della Tabella con Export -->
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h5>Elenco Prodotti</h5>
-        <div>
+    <div class="table-title">
+        <h5>Elenco prodotti</h5>
+        <div class="d-flex gap-2 flex-wrap">
             <form method="GET" action="../pages/export_products.php" class="d-inline me-2">
-                <?php 
+                <?php
                 if ($selected_company_id !== 'all') {
                     echo '<input type="hidden" name="company_id" value="' . htmlspecialchars($selected_company_id) . '">';
                 }
